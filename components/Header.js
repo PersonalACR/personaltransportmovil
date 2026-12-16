@@ -3,8 +3,8 @@ import { Image, StyleSheet, View, Text } from "react-native";
 const Header = () => {
   return (
     <View style={styles.header}>
-      <Image source={require("../assets/icon-bus.png")} style={styles.logo} />
-      <Text style={styles.TextHeader}>TrBus</Text>
+      <Image source={require("../assets/app-icon.png")} style={styles.logo} />
+      <Text style={styles.TextHeader}>TMS Personal</Text>
     </View>
   );
 };

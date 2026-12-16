@@ -3,13 +3,14 @@ import {
   Text,
   Pressable,
   TextInput,
+  ActivityIndicator,
   Alert
 } from "react-native";
 import { useState, useEffect } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import COLORS from "../constants/colors";
 import Button from "../components/Button";
-import { LogInAxios } from "../DataAccess/DataAccess";
+import { ResetPassword } from "../DataAccess/DataAccess";
 import { useNavigation } from "@react-navigation/native";
 
 const ForgotPassword = ({ setIsLogued }) => {
@@ -18,34 +19,46 @@ const ForgotPassword = ({ setIsLogued }) => {
   const [password, setPassword] = useState("");
   const [isVisible, setIsVisible] = useState(false);
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+
   const OnSubmit = async () => {
-    const model = {
-      email: email,
-      password: password,
-    };
-    const resp = await LogInAxios(JSON.stringify(model));
-    if (!resp.status) {
-      setIsVisible(true);
+    setIsLoading(true)
+    const resp = await ResetPassword(email);
+
+    setIsVisible(true);
+
+    if (resp.status) {
       setMessage(resp.info);
+      setEmail("");
     } else {
-      setIsLogued(true);
+      setMessage(resp.info);
     }
+    setIsLoading(false);
   };
+
   useEffect(() => {
     if(isVisible){
           Alert.alert(
             'Mensaje',
             message,
             [
-              { text: 'OK', onPress: () => setIsVisible(false) },
-              { text: 'Cerrar', onPress: () => setIsVisible(false), style: 'cancel'},
+              { text: 'Cerrar', onPress: () =>{ 
+                setIsVisible(false);
+                if(message === "Correo enviado"){
+                  navigation.navigate("Login");
+                }
+              }, style: 'cancel'},
             ],
             { cancelable: false } // Prevents dismissal by tapping outside on Android
           );
         }
   }, [isVisible]);
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.white }}>
+      {isLoading && <View style={{ position: "absolute", height: '100%', width: '100%', zIndex: 10}}>
+        <View style={{flex:1, justifyContent: 'center', alignItems: 'center'}}><ActivityIndicator size="large" color="#000" /></View></View>}
       <View style={{ flex: 1, marginHorizontal: 22 }}>
         <View style={{ marginVertical: 30 }}>
           <Text
@@ -89,8 +102,11 @@ const ForgotPassword = ({ setIsLogued }) => {
               placeholder="Ingresa tu correo electrónico"
               placeholderTextColor={COLORS.black}
               keyboardType="email-address"
+              value={email}
+              disabled={isLoading}
               style={{
                 width: "100%",
+                color: "#000000"
               }}
             />
           </View>
@@ -99,6 +115,7 @@ const ForgotPassword = ({ setIsLogued }) => {
           onPress={OnSubmit}
           title="Recuperar"
           filled
+          disabled={isLoading}
           style={{
             marginBottom: 4,
           }}
@@ -119,7 +136,7 @@ const ForgotPassword = ({ setIsLogued }) => {
             }}
           />
           <Text style={{ fontSize: 14 }}>
-            recupera tu contraseña o regresa al inicio de sesion
+            Recupera tu contraseña o regresa al inicio de sesión
           </Text>
           <View
             style={{
@@ -146,6 +163,7 @@ const ForgotPassword = ({ setIsLogued }) => {
                 fontWeight: "bold",
                 marginLeft: 6,
               }}
+              disabled={isLoading}
             >
               Inicia sesion
             </Text>

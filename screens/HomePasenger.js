@@ -36,7 +36,6 @@ const HomePasenger = () => {
       >
         <View style={{ flex: 1, marginHorizontal: 0 }}>
           <View style={styles.card}>
-            <View style={styles.header}></View>
             <Text
               style={styles.name}
             >{`${profile.name?.toUpperCase()} ${profile.lastName?.toUpperCase()}`}</Text>
@@ -78,14 +77,7 @@ const styles = StyleSheet.create({
   barcode: {
     width: 200,
     height: 400,
-  },
-  header: {
-    width: "100%",
-    backgroundColor: COLORS.primary,
-    height: 100,
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
-  },
+  }
 });
 
 export default HomePasenger;

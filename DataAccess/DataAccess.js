@@ -20,14 +20,14 @@ export const LogInAxios = async (model) => {
       } else {
         return {
           status: false,
-          info: "Usuario o contraseña incorrectos, verifique su informacion.",
+          info: "Usuario o contraseña incorrectos, verifique su información.",
         };
       }
     })
     .catch((e) => {
       return {
         status: false,
-        info: "Usuario o contraseña incorrectos, verifique su informacion.",
+        info: "Usuario o contraseña incorrectos, verifique su información.",
       };
     });
 
@@ -52,7 +52,34 @@ export const GetTravelsApi = async () => {
       return e.response.data.errors.error;
     });
 
+    console.log(travels);
+
   return travels;
+};
+
+export const GetUnits = async (page, search) => {
+  console.log("Text",search);
+  const user = await getUserData();
+  const config = {
+    headers: { Authorization: `Bearer ${JSON.parse(user).token}` },
+  };
+  let url = search !== null && search !== undefined ? `${baseURL}Unit/GetUnitsPaginated/${page}/${search}` : `${baseURL}Unit/GetUnitsPaginated/${page}`;
+
+  const units = await axios
+    .get(url, config)
+    .then((resp) => {
+      return resp.data;
+    })
+    .catch((e) => {
+      if (e.response.status === 401) {
+        LogOutApi();
+      }
+      return e.response.data.errors.error;
+    });
+
+   
+
+  return units;
 };
 
 export const ChangeStatusTravel = async (travelId, newStatus) => {
@@ -81,6 +108,41 @@ export const ChangeStatusTravel = async (travelId, newStatus) => {
       return false;
     });
   return response;
+};
+
+export const ResetPassword = async (email) => {
+   
+  const headers = {
+    "Content-Type": "application/json",
+    accept: "text/plain",
+  };
+
+  let url = `${baseURL}Account/ForgetPassword/${email}`;
+
+  const response = await axios
+    .get(url, { headers,validateStatus: function (status) {
+    
+    return status => 500; 
+  } })
+    .then(async (resp) => {
+      if (resp.status === 200) {
+          return { status: true, info: "Correo enviado" };
+      } 
+      else {
+        return {
+          status: false,
+          info: resp.data.errors !== undefined ? resp.data.errors.error : "Error en el servidor, consulte a su administrador",
+        };
+      }
+    })
+    .catch((e) => {
+      return {
+        status: false,
+        info: "Ocurrio algo, intentelo de nuevo.",
+      };
+    });
+
+    return response;
 };
 
 export const RegisterPasengerBoarding = async (model) => {
@@ -198,4 +260,46 @@ const setStoreUserData = async (user) => {
     console.error(error);
     return false;
   }
+};
+
+export const  refuelUnit = async (model) => {
+  const user = await getUserData();
+   
+  const headers = {
+    "Content-Type": "application/json",
+    accept: "text/plain",
+    Authorization: `Bearer ${JSON.parse(user).token}`,
+  };
+
+  let url = `${baseURL}FuelCharges`;
+
+  console.log("Data:", model, JSON.parse(user).token)
+
+  const response = await axios
+    .post(url, { "charges": [model]} , { headers,validateStatus: function (status) {
+    
+    return status => 500; 
+  } })
+    .then(async (resp) => {
+      if (resp.status === 200) {
+          return { status: true };
+      } 
+      else if (resp.status === 401) {
+        LogOutApi();
+      }
+      else {
+        return {
+          status: false,
+          info: resp.data,
+        };
+      }
+    })
+    .catch(() => {
+      return {
+        status: false,
+        info: "Ocurrio algo, intentelo de nuevo.",
+      };
+    });
+
+    return response;
 };

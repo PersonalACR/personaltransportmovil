@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Constants from 'expo-constants';
 import {
   View,
   Text,
@@ -65,7 +66,7 @@ const Profile = ({ setIsLogued }) => {
           setProfile(resp);
           setRefreshing(false);
           setImageMessage(require("../assets/success.png"));
-          setMessage("Informacion Actualizada.");
+          setMessage("Información Actualizada.");
           setIsVisible(true);
         } else {
           setImageMessage(require("../assets/error.png"));
@@ -80,13 +81,13 @@ const Profile = ({ setIsLogued }) => {
         setProfile(resp);
         setRefreshing(false);
         setImageMessage(require("../assets/success.png"));
-        setMessage("Informacion Actualizada.");
+        setMessage("Información Actualizada.");
         setIsVisible(true);
       }
     } else {
       // mensaje de que no debe haber campos vacios
       setImageMessage(require("../assets/error.png"));
-      setMessage("Verifique su informacion.");
+      setMessage("Verifique su información.");
       setIsVisible(true);
     }
   };
@@ -129,7 +130,7 @@ const Profile = ({ setIsLogued }) => {
         </View>
       </View>
       <View style={styles.infoSection}>
-        <Text style={styles.aboutTitle}>Actualiza tu informacion</Text>
+        <Text style={styles.aboutTitle}>Actualiza tu información</Text>
         <View style={{ marginBottom: 12 }}>
           <Text
             style={{
@@ -252,7 +253,7 @@ const Profile = ({ setIsLogued }) => {
                 marginVertical: 8,
               }}
             >
-              Constraseña anterior
+              Contraseña anterior
             </Text>
             <View style={styles.inputText}>
               <TextInput
@@ -287,7 +288,7 @@ const Profile = ({ setIsLogued }) => {
                 marginVertical: 8,
               }}
             >
-              Nueva constraseña
+              Nueva contraseña
             </Text>
             <View style={styles.inputText}>
               <TextInput
@@ -343,11 +344,23 @@ const Profile = ({ setIsLogued }) => {
           </View>
         </View>
       </View>
+       <View style={styles.versionContainer}><Text style={styles.versionNumber}>{Constants.expoConfig.env}-{Constants.expoConfig.version}</Text></View>
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
+  versionNumber: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  versionContainer: {
+    flex: 1,
+    alignContent: "flex-end",
+    justifyContent: "flex-end",
+    alignItems: "flex-end"
+  },
   container: {
     flex: 1,
     padding: 20,

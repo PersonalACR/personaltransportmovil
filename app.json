@@ -1,15 +1,16 @@
 {
   "expo": {
-    "name": "TrBus",
-    "slug": "TrBus",
-    "version": "1.0.0",
+    "name": "TMS Personal",
+    "slug": "TMS Personal",
+    "version": "1.0.2",
+    "env": "Prod",
     "orientation": "portrait",
     "icon": "./assets/app-icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/app-icon.png",
-      "backgroundColor": "#FFFFFF"
+      "backgroundColor": "#000000"
     },
     "ios": {
       "supportsTablet": true
@@ -18,10 +19,10 @@
       "usesCleartextTraffic": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/app-icon.png",
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#000000"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.personaltransportmovil"
+      "package": "com.argossolution.TMSPersonal"
     },
     "web": {
       "favicon": "./assets/favicon.png"
