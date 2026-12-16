@@ -1,25 +1,36 @@
 import { useEffect } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-//import { HomePasenger } from "../screens";
+import HomePasenger from "../screens/HomePasenger";
 import { Entypo } from "@expo/vector-icons";
 import { FontAwesome5 } from "@expo/vector-icons";
 import Profile from "../screens/Profile";
 import HomeDriverPrivate from "../screens/HomeDriverPrivate";
+import LoadFuel from "../screens/LoadFuel"
 import Header from "../components/Header";
 
 const Tab = createBottomTabNavigator();
 
-const AppNavigation = ({ isHome, setIsLogued }) => {
+const AppNavigation = ({ role, setIsLogued }) => {
 
   useEffect(() => {}, []);
   
   return (
     <Tab.Navigator>
-      {isHome ? <Tab.Screen
+      {role == "Pasenger" ? <Tab.Screen
         name="Home"
-        component={HomeDriverPrivate}
+        component={HomePasenger}
         options={{
-          headerShown: false,
+          header: () => <Header />,
+          tabBarLabel: "Home",
+          tabBarIcon: () => <Entypo name="home" color="#666666" size={26} />,
+        }}
+      /> :
+      role == "Inspector" ? 
+      <Tab.Screen
+        name="Home"
+        component={LoadFuel}
+        options={{
+          header: () => <Header />,
           tabBarLabel: "Home",
           tabBarIcon: () => <Entypo name="home" color="#666666" size={26} />,
         }}

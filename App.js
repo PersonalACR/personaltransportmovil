@@ -21,33 +21,31 @@ Sentry.init({
 
 export default Sentry.wrap(function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isPasenger, setIsPasenger] = useState(true);
+  const [role, setRole] = useState('');
   const [isPrivate, setIsPrivate] = useState(false);
 
   const checkLoggedInStatus = async () => {
     const user = await AsyncStorage.getItem("user");
     const userLogued = JSON.parse(user);
+    console.log("UserInfo: ", userLogued);
     
     setIsPrivate(userLogued.companyType);
     if (userLogued !== null) {
       setIsLoggedIn(true);
-      if (userLogued.role == "Pasenger") {
-        setIsPasenger(true);
-      } else {
-        setIsPasenger(false);
-      }
+      setRole(userLogued.role);
+      
     }
   };
 
   useEffect(() => {
     checkLoggedInStatus();
-  }, [isLoggedIn, isPasenger]);
+  }, [isLoggedIn, role]);
 
   return (
     <NavigationContainer>
       {isLoggedIn ? (
         <AppNavigation
-          isHome={isPasenger}
+          role={role}
           setIsLogued={setIsLoggedIn}
           isPrivate={isPrivate}
         />

@@ -5,7 +5,8 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
-  Alert
+  Alert,
+  StyleSheet
 } from "react-native";
 import { useState, useEffect } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,6 +15,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Button from "../components/Button";
 import { LogInAxios } from "../DataAccess/DataAccess";
 import { useNavigation } from "@react-navigation/native";
+import * as Linking from 'expo-linking';
 
 const Login = ({ setIsLogued }) => {
   const navigation = useNavigation();
@@ -41,6 +43,11 @@ const Login = ({ setIsLogued }) => {
       setIsLogued(true);
     }
   };
+
+  const handlePress = () => {
+    Linking.openURL('https://argossolution.com/privacy-policy');
+  };
+
   useEffect(() => {
     if(isVisible){
       Alert.alert(
@@ -103,6 +110,7 @@ const Login = ({ setIsLogued }) => {
               keyboardType="email-address"
               style={{
                 width: "100%",
+                color: "#000000"
               }}
             />
           </View>
@@ -139,6 +147,7 @@ const Login = ({ setIsLogued }) => {
               disabled={isLoading}
               style={{
                 width: "100%",
+                color: "#000000"
               }}
             />
 
@@ -189,8 +198,26 @@ const Login = ({ setIsLogued }) => {
           }}
         />
       </View>
+      <View style={styles.container}>
+        <Text style={styles.linkText} onPress={handlePress}>
+          Política de Privacidad
+        </Text>
+      </View>
     </SafeAreaView>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 20,
+    display: 'flex',
+    alignItems: 'center'
+  },
+  linkText: {
+    color: '#007AFF',
+    textDecorationLine: 'underline', 
+    fontWeight: 'bold',
+  },
+});
 
 export default Login;

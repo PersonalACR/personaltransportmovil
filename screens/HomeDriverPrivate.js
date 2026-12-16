@@ -19,7 +19,7 @@ import { GetTravelsApi, ChangeStatusTravel, RegisterPasengerBoarding, getUserDat
 import StatusTravel from "../constants/StatusTravel";
 import { getTime } from "../Tools/Tools";
 
-const hubUrl = "https://apipersonaltransport.argossolution.com/travelRT";
+const hubUrl = "https://apitms.argossolution.com/travelRT";
 
 export default function HomeDriverPrivate() {
   const [listTravels, setTravels] = useState();
@@ -281,9 +281,10 @@ export default function HomeDriverPrivate() {
   );
 
   useEffect(() => {
+      console.log(userData);
       if (connection !== null && connection.state === HubConnectionState.Disconnected) {
         connection.onreconnected(async () => {
-            await connection.invoke("JoinGroup", userData.companyGroup);
+            await connection.invoke("JoinGroup", userData.driverGroup);
         });
 
         connection.on("TravelsSignalR", (travelInfo) => {
@@ -318,7 +319,7 @@ export default function HomeDriverPrivate() {
 
         connection.start()
           .then(async () => {
-            await connection.invoke("JoinGroup", userData.companyGroup);
+            await connection.invoke("JoinGroup", userData.driverGroup);
           }).catch((err) => console.error("Error in SignalR:", err));
       }
   }, [connection]);
@@ -347,7 +348,7 @@ export default function HomeDriverPrivate() {
             <ImageBackground style={styles.card}>
               <View style={styles.cardContent}>
                 <Text style={styles.textLetterDefault}>
-                  No hay informacion para mostrar
+                  No hay información para mostrar
                 </Text>
               </View>
             </ImageBackground>
